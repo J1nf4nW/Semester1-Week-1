@@ -1,0 +1,1 @@
+select mi.item_id, mi.name from menu_items mi left join order_items oi on mi.item_id =oi.item_id where oi.item_id is null;

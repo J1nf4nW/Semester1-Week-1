@@ -39,7 +39,6 @@ Hi team,
 We want to send a "How was your food?" reminder. Which orders don't have a review yet? The order ID and customer ID are enough.
 
 Thanks!
-
 ---
 
 ### Email 3
@@ -52,7 +51,14 @@ Hi team,
 Which customers haven't opened an Eat Points account? I'd like their names and email addresses so we can invite them.
 
 Thanks!
-
+SELECT
+    customers.name,
+    customers.email
+FROM customers
+LEFT JOIN loyalty_accounts
+    ON customers.customer_id = loyalty_accounts.customer_id
+WHERE loyalty_accounts.customer_id IS NULL
+ORDER BY customers.name;
 ---
 
 ## Medium
